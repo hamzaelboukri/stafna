@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>STAFNA - Presentation</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#2563eb',
+                        secondary: '#0f172a',
+                        accent: '#8b5cf6'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'ui-sans-serif', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'Helvetica Neue', 'Arial', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+        
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0f172a; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #334155; 
+            border-radius: 5px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #475569; 
+        }
+    </style>
+</head>
+<body class="bg-secondary text-white font-sans antialiased overflow-x-hidden selection:bg-primary selection:text-white">
+
+    <!-- Hero Section -->
+    <header class="min-h-screen flex flex-col items-center justify-center relative bg-gradient-to-b from-secondary via-[#111827] to-secondary px-6">
+        <!-- Abstract Background Ornaments -->
+        <div class="absolute inset-0 overflow-hidden pointer-events-none">
+            <div class="absolute top-[-10%] left-[-10%] w-[40rem] h-[40rem] rounded-full bg-primary opacity-20 blur-[120px]"></div>
+            <div class="absolute bottom-[-10%] right-[-10%] w-[40rem] h-[40rem] rounded-full bg-accent opacity-20 blur-[120px]"></div>
+        </div>
+        
+        <div class="z-10 text-center max-w-4xl fade-in visible">
+            <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/5 border border-white/10 backdrop-blur-md mb-8 text-sm font-medium text-blue-300">
+                <span class="w-2 h-2 rounded-full bg-blue-500 animate-pulse"></span>
+                Step-by-Step User Journey
+            </div>
+            <h1 class="text-5xl md:text-7xl font-extrabold tracking-tight mb-6 leading-tight">
+                Experience the <br/>
+                <span class="bg-clip-text text-transparent bg-gradient-to-r from-blue-400 to-purple-500">
+                    STAFNA Process
+                </span>
+            </h1>
+            <p class="text-xl md:text-2xl text-gray-400 mb-12 font-light">
+                A clean, chronological walkthrough of the platform—from a candidate uploading their CV to a recruiter managing the talent pool.
+            </p>
+            <a href="#presentation" class="inline-flex items-center gap-3 bg-white text-secondary hover:bg-gray-100 font-semibold px-8 py-4 rounded-full transition-all transform hover:-translate-y-1 hover:shadow-[0_10px_40px_-10px_rgba(255,255,255,0.3)]">
+                Start the Journey
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+                  <path fill-rule="evenodd" d="M14.707 10.293a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 111.414-1.414L9 12.586V3a1 1 0 012 0v9.586l2.293-2.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+                </svg>
+            </a>
+        </div>
+    </header>
+
+    <!-- Presentation Sections container -->
+    <main id="presentation" class="container mx-auto px-6 py-24 space-y-40">
+        <!-- JS will inject sections here -->
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-black py-8 border-t border-white/10 text-center">
+        <p class="text-gray-500 text-sm">© 2026 STAFNA Project. All rights reserved.</p>
+    </footer>
+
+    <script>
+        // Clean, chronological user journey array
+        const sectionsData = [
+            // Phase 1: Quick Job Application Onboarding
+            {
+                phaseTitle: "Flow 1: Quick Job Application",
+                phaseDesc: "The onboarding flow when a candidate applies directly to a job: Upload CV/Letter -> Personal Info -> Submit.",
+                title: "Upload CV & Motivation Letter",
+                image: "assets/Modals/Upload Your CV.png",
+                role: "Step 1",
+                description: "Candidate uploads their CV and Motivation Letter for the job application."
+            },
+            {
+                title: "Processing Documents",
+                image: "assets/Modals/Upload Your CV (1).png",
+                role: "Parsing",
+                description: "The system processes the uploaded documents."
+            },
+            {
+                title: "Personal Info",
+                image: "assets/Candidate_Profile/Personal Info.png",
+                role: "Step 2",
+                description: "Candidate fills in their basic personal information."
+            },
+            {
+                title: "Application Submitted",
+                image: "assets/Modals/Html → Body.png",
+                role: "Step 3",
+                description: "Candidate submits the application and receives a success confirmation."
+            },
+
+            // Phase 2: Full Profile Creation Wizard
+            {
+                phaseTitle: "Flow 2: Full Profile Creation",
+                phaseDesc: "The comprehensive 7-step onboarding wizard for creating a complete candidate profile.",
+                title: "Upload CV (Data Extraction)",
+                image: "assets/Modals/Upload Your CV.png",
+                role: "Step 1",
+                description: "Candidate uploads just their CV to auto-fill the profile data."
+            },
+            {
+                title: "Parsing Data",
+                image: "assets/Modals/Upload Your CV (1).png",
+                role: "Parsing",
+                description: "System extracts data to populate the upcoming wizard steps."
+            },
+            {
+                title: "Wizard Step 2: Personal Info",
+                image: "assets/Candidate_Profile/Personal Info.png",
+                role: "Wizard",
+                description: "Candidate reviews the extracted personal details."
+            },
+            {
+                title: "Wizard Step 3: Work Experience",
+                image: "assets/Candidate_Profile/Work Experience.png",
+                role: "Wizard",
+                description: "Candidate reviews and adds their Work Experience history."
+            },
+            {
+                title: "Wizard Step 4: Education",
+                image: "assets/Candidate_Profile/Education.png",
+                role: "Wizard",
+                description: "Candidate reviews and adds their Educational background."
+            },
+            {
+                title: "Wizard Step 5: Certifications",
+                image: "assets/Candidate_Profile/Certifications & Credentials.png",
+                role: "Wizard",
+                description: "Candidate adds their professional certifications and credentials."
+            },
+            {
+                title: "Wizard Step 6: Skills",
+                image: "assets/Candidate_Profile/Skills.png",
+                role: "Wizard",
+                description: "Candidate reviews their extracted technical and soft skills."
+            },
+            {
+                title: "Add Skill Modal",
+                image: "assets/Modals/Container.png",
+                role: "Action",
+                description: "Candidate manually adds a new skill and sets proficiency."
+            },
+            {
+                title: "Wizard Step 7: Languages",
+                image: "assets/Candidate_Profile/Languages.png",
+                role: "Wizard",
+                description: "Candidate finalizes the wizard by adding their spoken languages."
+            },
+
+            // Phase 3: The Completed Candidate Profile
+            {
+                phaseTitle: "Phase 3: Completed Candidate Profile",
+                phaseDesc: "After completing the profile creation, the candidate can view and manage their full dashboard.",
+                title: "Profile Overview",
+                image: "assets/Candidate_Profile/PROFILE.png",
+                role: "Dashboard",
+                description: "The main dashboard summarizing the candidate's complete profile."
+            },
+            {
+                title: "Work Experience Tab",
+                image: "assets/Candidate_Profile/1440w default.png",
+                role: "Profile View",
+                description: "The dedicated tab viewing the candidate's professional timeline."
+            },
+            {
+                title: "Education Tab",
+                image: "assets/Candidate_Profile/1440w default (2).png",
+                role: "Profile View",
+                description: "The dedicated tab viewing the candidate's academic history."
+            },
+            {
+                title: "Skills & Languages Tab",
+                image: "assets/Candidate_Profile/1440w default (4).png",
+                role: "Profile View",
+                description: "The dedicated tab visualizing the candidate's competencies."
+            },
+            {
+                title: "Saved Jobs View",
+                image: "assets/Candidate_Profile/Saved Jobs.png",
+                role: "Job Hunting",
+                description: "Candidate checks their list of Saved Jobs."
+            },
+            {
+                title: "Application Tracking",
+                image: "assets/Candidate_Profile/Application History.png",
+                role: "Tracking",
+                description: "Candidate tracks their application status on the timeline."
+            },
+
+            // Phase 4: Recruiter Journey
+            {
+                phaseTitle: "Phase 4: Recruiter Journey",
+                phaseDesc: "The recruiter logs in, analyzes the dashboard, and manages the job applicants.",
+                title: "Analytics Dashboard",
+                image: "assets/Recruiter_Dashboard/Dashboard.png",
+                role: "Command Center",
+                description: "Recruiter logs in and views the platform Dashboard."
+            },
+            {
+                title: "Candidate List",
+                image: "assets/Recruiter_Dashboard/Candidates.png",
+                role: "Management",
+                description: "Recruiter navigates to the list of All Candidates."
+            },
+            {
+                title: "Job Applicants View",
+                image: "assets/Recruiter_Dashboard/jobs applay.png",
+                role: "Management",
+                description: "Recruiter checks specific applicants for a Job."
+            },
+            {
+                title: "Tag Management",
+                image: "assets/Recruiter_Dashboard/Tag Management (Modern).png",
+                role: "Organization",
+                description: "Recruiter manages Candidate Tags."
+            },
+            {
+                title: "Tag Editor",
+                image: "assets/Recruiter_Dashboard/Tag Management (Modern) (1).png",
+                role: "Organization",
+                description: "Recruiter edits Tag colors and names."
+            },
+
+            // Phase 5: Company Management & Governance
+            {
+                phaseTitle: "Phase 5: Company & Governance",
+                phaseDesc: "System admins manage the company profile, departments, articles, and other administrators.",
+                title: "Company Overview",
+                image: "assets/Company_Management/Company.png",
+                role: "Settings",
+                description: "Admin views the Company Profile."
+            },
+            {
+                title: "Company Details",
+                image: "assets/Company_Management/Company (1).png",
+                role: "Settings",
+                description: "Admin views detailed Company settings."
+            },
+            {
+                title: "Department List",
+                image: "assets/Company_Management/Departments.png",
+                role: "Settings",
+                description: "Admin views Company Departments."
+            },
+            {
+                title: "Department Editor",
+                image: "assets/Company_Management/Departments (1).png",
+                role: "Settings",
+                description: "Admin edits a specific Department."
+            },
+            {
+                title: "Articles List",
+                image: "assets/Company_Management/articles.png",
+                role: "Content",
+                description: "Admin navigates to internal Articles."
+            },
+            {
+                title: "Article View",
+                image: "assets/Company_Management/articles (1).png",
+                role: "Content",
+                description: "Admin reads an Article."
+            },
+            {
+                title: "Create Post Modal",
+                image: "assets/Modals/POST MODALE.png",
+                role: "Content",
+                description: "Admin clicks to create a new Article."
+            },
+            {
+                title: "Administrators List",
+                image: "assets/Admin_Settings/Administrators.png",
+                role: "Governance",
+                description: "System Owner views all Administrators."
+            },
+            {
+                title: "Create Admin Form",
+                image: "assets/Admin_Settings/Create Admin.png",
+                role: "Governance",
+                description: "System Owner creates a new Admin."
+            }
+        ];
+
+        const presentationContainer = document.getElementById('presentation');
+
+        // Dynamically generate the HTML for each section
+        sectionsData.forEach((sec, index) => {
+            
+            // If the section marks the beginning of a new phase, inject a Phase Header
+            if(sec.phaseTitle) {
+                const phaseHTML = `
+                    <div class="col-span-1 lg:col-span-2 py-16 border-b border-white/10 mb-12 fade-in">
+                        <span class="text-blue-500 font-bold tracking-widest uppercase text-sm mb-4 block">Journey Phase</span>
+                        <h2 class="text-4xl md:text-6xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-white to-gray-500 mb-6">${sec.phaseTitle}</h2>
+                        <p class="text-xl text-gray-400 max-w-3xl font-light">${sec.phaseDesc}</p>
+                    </div>
+                `;
+                presentationContainer.insertAdjacentHTML('beforeend', phaseHTML);
+            }
+
+            // Alternate layout: Image on Left for even index, Image on Right for odd index
+            const isEven = index % 2 === 0;
+            const layoutClass = isEven ? 'lg:flex-row' : 'lg:flex-row-reverse';
+            
+            const sectionHTML = `
+                <div class="flex flex-col ${layoutClass} items-center gap-12 md:gap-20 fade-in">
+                    <!-- Image Side -->
+                    <div class="w-full lg:w-1/2 group">
+                        <div class="relative rounded-2xl overflow-hidden shadow-[0_0_50px_rgba(0,0,0,0.5)] border border-white/10 group-hover:border-blue-500/50 transition-colors duration-500">
+                            <!-- Overlay on Hover -->
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-10 flex flex-col justify-end p-8">
+                                <span class="text-white font-medium">${sec.image.split('/').pop()}</span>
+                            </div>
+                            <img src="${sec.image}" alt="${sec.title}" onerror="this.onerror=null; this.src='https://via.placeholder.com/1440x900?text=Image+Not+Found'" class="w-full h-auto object-cover transform group-hover:scale-[1.02] transition-transform duration-700 ease-out bg-white/5">
+                        </div>
+                    </div>
+                    
+                    <!-- Content Side -->
+                    <div class="w-full lg:w-1/2 space-y-6 md:px-8">
+                        <div class="inline-flex items-center justify-center w-12 h-12 rounded-xl bg-blue-500/10 border border-blue-500/20 text-blue-400 font-bold text-xl mb-2 shadow-[0_0_15px_rgba(59,130,246,0.2)]">
+                            ${(index + 1).toString().padStart(2, '0')}
+                        </div>
+                        <h3 class="text-3xl md:text-5xl font-bold text-white tracking-tight leading-tight">
+                            ${sec.title}
+                        </h3>
+                        <div class="flex items-center gap-3 py-2">
+                            <span class="h-px w-8 bg-blue-500"></span>
+                            <span class="text-sm font-semibold uppercase tracking-widest text-blue-400">
+                                ${sec.role}
+                            </span>
+                        </div>
+                        <p class="text-lg md:text-xl text-gray-400 leading-relaxed font-light">
+                            ${sec.description}
+                        </p>
+                    </div>
+                </div>
+            `;
+            presentationContainer.insertAdjacentHTML('beforeend', sectionHTML);
+        });
+
+        // Intersection Observer for scroll animations
+        document.addEventListener("DOMContentLoaded", () => {
+            const observerOptions = {
+                threshold: 0.10,
+                rootMargin: "0px 0px -50px 0px"
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, observerOptions);
+
+            document.querySelectorAll('.fade-in').forEach((el) => {
+                observer.observe(el);
+            });
+        });
+    </script>
+</body>
+</html>
